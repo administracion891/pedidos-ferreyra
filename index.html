@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedidos · Ferreyra Materiales</title>
+<meta name="description" content="Armá tu pedido de materiales de construcción y mandalo por WhatsApp. Te respondemos con el presupuesto.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f3ef;--card:#fff;--ink:#141414;--mut:#5f6266;--line:#deddd6;--acc:#f4da4d;--acc-ink:#111;--pie:#111;--oferta:#c62828}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #b58f00;outline-offset:2px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.in{max-width:900px;margin:0 auto}
+header{background:#fff;padding:max(14px,env(safe-area-inset-top)) 16px 14px;border-bottom:6px solid var(--acc)}
+.logo{height:50px;width:auto;display:block}
+h1{font:800 clamp(24px,5vw,32px)/1.05 Archivo,system-ui,sans-serif;margin:12px 0 0}
+.sub{margin:4px 0 0;color:var(--mut);font-size:15px}
+.buscar{margin-top:14px;position:relative}
+.buscar input{width:100%;font-size:17px;padding:14px 44px 14px 46px;border-radius:12px;border:2px solid #d9d9d6;background:#fff}
+.buscar input:focus{border-color:var(--acc);outline:none}
+.buscar svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.buscar .clr{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;width:44px;height:44px;font-size:22px;color:var(--mut)}
+.rubros{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.rubros button{flex:none;border:1px solid #cfcfcb;background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;min-height:40px}
+.rubros button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);font-weight:600}
+.rubros .of{border-color:var(--oferta);color:var(--oferta);font-weight:600}
+.rubros .of[aria-pressed=true]{background:var(--oferta);color:#fff}
+main{padding:14px 16px}
+.nota{color:var(--mut);font-size:14px;margin:0 0 10px}
+.titulo{font:700 15px Archivo,sans-serif;margin:0 0 8px;color:var(--mut)}
+.lista{display:grid;gap:10px}
+.art{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.art h3{margin:0;font:600 16px/1.3 Inter,sans-serif;overflow-wrap:anywhere}
+.art .u{color:var(--mut);font-size:14px}
+.precio{font:700 18px/1.2 Archivo,sans-serif;text-align:right;white-space:nowrap}
+.precio small{display:block;font:400 12px Inter,sans-serif;color:var(--mut)}
+.precio s{display:block;font:400 14px Inter,sans-serif;color:var(--mut)}
+.precio .o{color:var(--oferta)}
+.badge{display:inline-block;background:var(--oferta);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-top:4px}
+.acc{grid-column:1 / -1;display:flex;justify-content:flex-end}
+.add{border:0;background:var(--acc);color:var(--acc-ink);font-weight:700;border-radius:10px;padding:10px 20px;min-height:44px}
+.step{display:flex;align-items:center;border:2px solid var(--acc);border-radius:10px;overflow:hidden}
+.step button{border:0;background:var(--acc);width:44px;height:44px;font-size:22px;font-weight:700}
+.step input{width:64px;text-align:center;border:0;background:transparent;font-weight:700;font-size:17px;height:44px}
+.mas{margin:14px auto 0;display:block;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 22px;font-weight:600;min-height:44px}
+.vacio{padding:28px 12px;text-align:center;color:var(--mut)}
+.pie{position:fixed;left:0;right:0;bottom:0;background:var(--pie);color:#fff;padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+.pie .in{display:flex;align-items:center;gap:12px}
+.pie .tot{margin-right:auto;line-height:1.15}
+.pie b{font:800 24px Archivo,sans-serif}
+.pie span{display:block;font-size:14px;color:#c9c9c5}
+.pie button{border:0;background:var(--acc);color:var(--acc-ink);font-weight:700;border-radius:12px;padding:13px 18px;min-height:48px}
+.pie button:disabled{opacity:.45}
+.capa{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.hoja{background:var(--bg);width:100%;max-width:900px;max-height:94%;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
+.hd{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.hd h2{font:800 24px Archivo,sans-serif;margin:0 auto 0 0}
+.x{border:0;background:var(--line);border-radius:999px;width:44px;height:44px;font-size:22px}
+.bd{overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.bd>*{flex-shrink:0}
+.lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.lin .ctl{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center}
+.del{border:1px solid var(--line);background:#fff;border-radius:10px;width:44px;height:44px;display:grid;place-items:center;color:#c0392b}
+.suma{display:flex;justify-content:space-between;font:800 24px Archivo,sans-serif}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+label.full{grid-column:1 / -1}
+form input,form textarea{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px}
+.opc{display:flex;gap:8px;flex-wrap:wrap}
+.opc button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px}
+.opc button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);font-weight:600}
+.aviso{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;color:var(--mut)}
+.ft{padding:12px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.big{flex:1;border:0;border-radius:12px;padding:15px;font-weight:700;font-size:17px;background:var(--acc);color:var(--acc-ink);text-align:center;text-decoration:none;min-height:48px}
+.alt{flex:1;border:1px solid var(--line);border-radius:12px;padding:15px;font-weight:600;background:#fff;text-align:center;text-decoration:none;color:var(--ink);min-height:48px}
+pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;font:14px/1.5 Inter,sans-serif;user-select:all}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:20}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <img class="logo" src="logo.png" alt="Ferreyra Materiales" width="734" height="233">
+    <h1>Armá tu pedido</h1>
+    <p class="sub">Elegí los materiales y mandanos la lista por WhatsApp: te respondemos con el presupuesto.</p>
+    <div class="buscar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#62666b" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Buscar: cemento, hierro 8, chapa…" aria-label="Buscar artículos" autocomplete="off">
+      <button class="clr" id="clr" aria-label="Borrar búsqueda" hidden>×</button>
+    </div>
+    <div class="rubros" id="rubros" role="group" aria-label="Rubros"></div>
+  </div>
+</header>
+
+<main class="in">
+  <p class="nota" id="nota">Cargando el catálogo…</p>
+  <p class="titulo" id="titulo"></p>
+  <div class="lista" id="lista"></div>
+  <button class="mas" id="mas" hidden>Ver más artículos</button>
+  <footer>Ferreyra Materiales · Mendoza · Precios de lista con IVA, sujetos a confirmación por un vendedor. Esto no es una compra.</footer>
+</main>
+
+<div class="pie">
+  <div class="in">
+    <div class="tot"><b class="num" id="pTot">$ 0</b><span id="pCnt">Tu pedido está vacío</span></div>
+    <button id="verPedido" disabled>Ver mi pedido</button>
+  </div>
+</div>
+
+<div class="capa" id="capa" hidden><div class="hoja" role="dialog" aria-modal="true" aria-labelledby="hTit">
+  <div class="hd"><h2 id="hTit">Mi pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">×</button></div>
+  <div class="bd">
+    <div id="lineas"></div>
+    <div class="suma num" id="suma"><span>Total estimado</span><span id="hTot"></span></div>
+    <form id="datos">
+      <label>Nombre<input id="fNom" autocomplete="name" placeholder="Tu nombre"></label>
+      <label>Teléfono<input id="fTel" type="tel" autocomplete="tel" placeholder="Tu celular"></label>
+      <label class="full">¿Cómo lo querés?
+        <span class="opc" id="fEnt"><button type="button" data-v="Retiro en el local" aria-pressed="true">Retiro en el local</button><button type="button" data-v="Envío a obra" aria-pressed="false">Envío a obra</button></span>
+      </label>
+      <label class="full" id="lDir" hidden>Dirección de entrega<input id="fDir" autocomplete="street-address" placeholder="Calle, número, localidad"></label>
+      <label class="full">Comentarios<textarea id="fCom" rows="2" placeholder="Ej.: necesito para el lunes, o algún artículo que no encontraste"></textarea></label>
+    </form>
+    <div class="aviso" id="aviso">Esto <b>no es una compra</b>. Al enviarlo se abre WhatsApp con tu pedido armado para mandarlo al local, y un vendedor te responde con el presupuesto y la disponibilidad.</div>
+  </div>
+  <div class="ft" id="hFt"></div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const WA = "5492615439031";
+const LOTE = 60;
+const NOMBRES = {"Construccion tradicional":"Construcción tradicional","Construccion en seco":"Construcción en seco","Ferreteria":"Ferretería","Productos siderurgicos":"Productos siderúrgicos","Sanitarios y accesorios de baño":"Sanitarios y baño","Casa y jardin":"Casa y jardín"};
+const $ = id=>document.getElementById(id);
+const fmt = n=>"$ "+Math.round(n).toLocaleString("es-AR");
+const esc = s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const norm = s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[`´']/g,'"');
+const fecha = iso=>{ const [y,m,d]=iso.slice(0,10).split("-"); return `${d}/${m}`; };
+
+let ITEMS = [], BY = {}, GRUPOS = [], ORDEN = [], vista = "ofertas", mostrados = LOTE, entrega = "Retiro en el local";
+let cart = {};
+try{ cart = JSON.parse(localStorage.getItem("pedido")||"{}"); }catch(_){}
+const guardar = ()=>{ try{ localStorage.setItem("pedido",JSON.stringify(cart)); }catch(_){} };
+for(const id of ["fNom","fTel","fDir"]){ try{ $(id).value = localStorage.getItem("dato-"+id)||""; }catch(_){} $(id).addEventListener("input",e=>{ try{ localStorage.setItem("dato-"+id,e.target.value); }catch(_){} }); }
+
+const precio = a=>a.o||a.p;
+
+function chips(){
+  const nOf = ITEMS.filter(a=>a.o).length;
+  const lista = [];
+  if(nOf) lista.push(["ofertas",`Ofertas (${nOf})`,"of"]);
+  lista.push(["todos","Todos",""]);
+  ORDEN.forEach(g=>lista.push(["g"+g.i,g.nombre,""]));
+  if(!nOf && vista==="ofertas") vista="todos";
+  $("rubros").innerHTML = lista.map(([k,t,c])=>`<button type="button" class="${c}" data-v="${k}" aria-pressed="${k===vista}">${esc(t)}</button>`).join("");
+}
+$("rubros").onclick = e=>{ const b=e.target.closest("[data-v]"); if(!b) return; vista=b.dataset.v; mostrados=LOTE;
+  $("rubros").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); lista(); };
+
+function stepper(c){
+  const q = cart[c]||0;
+  if(!q) return `<button class="add" data-add="${esc(c)}">Agregar</button>`;
+  return `<div class="step"><button data-dec="${esc(c)}" aria-label="Restar">−</button><input class="num" inputmode="decimal" data-q="${esc(c)}" value="${q}" aria-label="Cantidad"><button data-inc="${esc(c)}" aria-label="Sumar">+</button></div>`;
+}
+function tarjeta(a){
+  const pr = a.o
+    ? `<s>${fmt(a.p)}</s><span class="o">${fmt(a.o)}</span><small>con IVA</small><span class="badge">Oferta hasta ${fecha(a.h)}</span>`
+    : `${fmt(a.p)}<small>con IVA</small>`;
+  return `<div class="art"><div><h3>${esc(a.d)}</h3><div class="u">Cód. ${esc(a.c)} · por ${esc(a.u)}</div></div>
+    <div class="precio num">${pr}</div><div class="acc">${stepper(a.c)}</div></div>`;
+}
+function filtrados(){
+  const w = norm($("q").value.trim()).split(/\s+/).filter(Boolean);
+  let r = ITEMS;
+  if(vista==="ofertas") r = r.filter(a=>a.o);
+  else if(vista!=="todos"){ const g=+vista.slice(1); r = r.filter(a=>a.g===g); }
+  if(w.length) r = r.filter(a=>w.every(x=>a.n.includes(x)));
+  return r;
+}
+function lista(){
+  $("clr").hidden = !$("q").value;
+  const r = filtrados();
+  const nombre = vista==="ofertas" ? "Ofertas" : vista==="todos" ? "Todo el catálogo" : GRUPOS[+vista.slice(1)].nombre;
+  $("titulo").textContent = `${nombre} · ${r.length.toLocaleString("es-AR")} artículo${r.length===1?"":"s"}`;
+  $("lista").innerHTML = r.length ? r.slice(0,mostrados).map(tarjeta).join("")
+    : `<div class="vacio">No encontramos ese artículo${vista!=="todos"?" en esta sección. Probá en <b>Todos</b>":""}. También podés escribirlo en Comentarios al enviar el pedido.</div>`;
+  $("mas").hidden = r.length <= mostrados;
+  pie();
+}
+$("mas").onclick = ()=>{ mostrados += LOTE; lista(); };
+let tq; $("q").addEventListener("input",()=>{ clearTimeout(tq); tq=setTimeout(()=>{ mostrados=LOTE; if($("q").value.trim() && vista==="ofertas"){ vista="todos"; chips(); } lista(); },200); });
+$("clr").onclick = ()=>{ $("q").value=""; lista(); $("q").focus(); };
+
+function total(){ return Object.entries(cart).reduce((s,[c,q])=>s+(BY[c]?precio(BY[c])*q:0),0); }
+function pie(){
+  const n = Object.keys(cart).filter(c=>BY[c]).length;
+  $("pTot").textContent = fmt(total());
+  $("pCnt").textContent = n ? `${n} artículo${n>1?"s":""} · total estimado` : "Tu pedido está vacío";
+  $("verPedido").disabled = !n;
+}
+function setQ(c,v){
+  const q = Math.max(0, Math.round((parseFloat(String(v).replace(",","."))||0)*100)/100);
+  if(q) cart[c]=q; else delete cart[c];
+  guardar(); lista(); if(!$("capa").hidden && !enviando) hoja();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
+  if(d.add) setQ(d.add,1); else if(d.inc) setQ(d.inc,(cart[d.inc]||0)+1);
+  else if(d.dec) setQ(d.dec,(cart[d.dec]||0)-1); else if(d.del) setQ(d.del,0);
+});
+document.addEventListener("change",e=>{ const c=e.target.dataset&&e.target.dataset.q; if(c) setQ(c,e.target.value); });
+
+let enviando = false;
+function hoja(){
+  $("lineas").innerHTML = Object.entries(cart).filter(([c])=>BY[c]).map(([c,q])=>{ const a=BY[c]; return `
+    <div class="lin"><div><b>${esc(a.d)}</b><div style="color:var(--mut);font-size:14px">${fmt(precio(a))} por ${esc(a.u)}${a.o?" · oferta":""}</div></div>
+      <div class="num" style="font-weight:700">${fmt(precio(a)*q)}</div>
+      <div class="ctl"><button class="del" data-del="${esc(c)}" aria-label="Quitar ${esc(a.d)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>${stepper(c)}</div></div>`; }).join("")
+    || `<div class="vacio">Tu pedido está vacío.</div>`;
+  $("hTot").textContent = fmt(total());
+}
+function abrir(){
+  enviando = false; $("hTit").textContent = "Mi pedido";
+  for(const id of ["datos","suma","aviso"]) $(id).hidden = false;
+  $("hFt").innerHTML = `<button class="alt" id="seguir">Seguir eligiendo</button><button class="big" id="enviar">Enviar por WhatsApp</button>`;
+  $("seguir").onclick = cerrar; $("enviar").onclick = enviar;
+  hoja(); $("capa").hidden = false;
+}
+function cerrar(){ $("capa").hidden = true; }
+$("verPedido").onclick = abrir; $("cerrar").onclick = cerrar;
+$("capa").addEventListener("click",e=>{ if(e.target.id==="capa") cerrar(); });
+$("fEnt").onclick = e=>{ const b=e.target.closest("[data-v]"); if(!b) return; entrega=b.dataset.v;
+  $("fEnt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("lDir").hidden = entrega!=="Envío a obra"; };
+
+function mensaje(){
+  const l = Object.entries(cart).filter(([c])=>BY[c]).map(([c,q])=>`• ${q} ${BY[c].u} – ${BY[c].d} (cód. ${c})${BY[c].o?" [oferta]":""}`).join("\n");
+  const v = id=>$(id).value.trim();
+  return `Hola, quiero cotizar este pedido:\n\n${l}\n\nTotal estimado: ${fmt(total())} (precios de lista con IVA)\n`+
+    `${entrega}${entrega==="Envío a obra"&&v("fDir")?": "+v("fDir"):""}\n`+
+    (v("fNom")?`Nombre: ${v("fNom")}\n`:"")+(v("fTel")?`Teléfono: ${v("fTel")}\n`:"")+(v("fCom")?`Comentarios: ${v("fCom")}\n`:"");
+}
+function enviar(){
+  if(!Object.keys(cart).some(c=>BY[c])) return;
+  if(!$("fNom").value.trim()){ $("fNom").focus(); return toast("Poné tu nombre para que sepamos quién pide"); }
+  const m = mensaje(); enviando = true;
+  $("hTit").textContent = "Listo para enviar";
+  $("lineas").innerHTML = `<pre>${esc(m)}</pre>`;
+  for(const id of ["datos","suma","aviso"]) $(id).hidden = true;
+  $("hFt").innerHTML = `<button class="alt" id="copiar">Copiar texto</button><a class="big" href="https://wa.me/${WA}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Abrir WhatsApp</a>`;
+  $("copiar").onclick = ()=>navigator.clipboard.writeText(m).then(()=>toast("Texto copiado"),()=>toast("Seleccioná el texto y copialo"));
+}
+let tt; function toast(t){ $("toast").textContent=t; $("toast").hidden=false; clearTimeout(tt); tt=setTimeout(()=>$("toast").hidden=true,2500); }
+
+fetch("catalogo.json",{cache:"no-cache"}).then(r=>r.json()).then(cat=>{
+  const subs = cat.subrubros || [];
+  ITEMS = cat.items.map(([c,d,g,s,u,p,o,h])=>({c,d,g,s,u,p,o:o||0,h:h||"",n:norm(d+" "+c+" "+(subs[s]||""))}));
+  BY = Object.fromEntries(ITEMS.map(a=>[a.c,a]));
+  const cuenta = {}; ITEMS.forEach(a=>cuenta[a.g]=(cuenta[a.g]||0)+1);
+  GRUPOS = cat.grupos.map((n,i)=>({i,nombre:NOMBRES[n]||n,cant:cuenta[i]||0})).filter(g=>g.cant).sort((a,b)=>b.cant-a.cant);
+  // GRUPOS se indexa por el número de grupo del catálogo; ORDEN los tiene de mayor a menor cantidad
+  ORDEN = GRUPOS; GRUPOS = []; ORDEN.forEach(g=>GRUPOS[g.i]=g);
+  chips();
+  const f = new Date(cat.generado);
+  $("nota").textContent = `${ITEMS.length.toLocaleString("es-AR")} artículos · precios actualizados al ${f.toLocaleDateString("es-AR")}. Precios de lista con IVA, de referencia: el presupuesto final lo confirma un vendedor.`;
+  lista();
+}).catch(()=>{ $("nota").textContent = "No se pudo cargar el catálogo. Revisá tu conexión y volvé a intentar."; });
+}
+</script>
+</body>
+</html>
